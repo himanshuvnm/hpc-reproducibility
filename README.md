@@ -42,7 +42,7 @@ repro-validate "$run/reference.npy" "$run/candidate.npy" --atol 1e-6 --rtol 0
 
 ## Scientific foundations
 
-A run record should explain what was held fixed, what changed and what remains unknown. The [20-factor checklist](docs/factors.md) gives a concrete record and a verification step for each factor.
+A run record should explain what was held fixed, what changed and what remains unknown. The [20-chapter handbook](docs/factors.md) pairs each factor with a practical check. Start with [summation order](docs/foundations/14.md), [checkpoint replay](docs/foundations/17.md) or [statistical equivalence](docs/foundations/19.md).
 
 | Area | What to record |
 |---|---|
