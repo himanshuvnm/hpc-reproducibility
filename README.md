@@ -63,13 +63,17 @@ Choose the criterion before comparing runs. A single pair of outputs can answer 
 | Statistical | Does the uncertainty interval for a chosen effect lie within a justified equivalence margin? |
 | Scientific | Does the evidence support the same predefined scientific conclusion? |
 
-[Definitions, assumptions and worked example](docs/criteria.md)
+[All eight mathematical chapters](docs/criteria.md#eight-mathematical-chapters) · [Rounding](docs/mathematics/03.md) · [Variance](docs/mathematics/06.md) · [Equivalence tests](docs/mathematics/07.md) · [Trajectory sensitivity](docs/mathematics/08.md)
+
+[![Illustrative paired loss differences with identical means. Only the narrower interval fits within the equivalence margin.](figures/paired-equivalence.svg)](docs/mathematics/07.md)
+
+Both illustrative samples have a mean difference of 0.001. Only one supports equivalence within ±0.01. [Inspect the example and its assumptions](docs/mathematics/07.md).
 
 ## Experiments
 
 1. **[Summation order](examples/reduction.py)** — run the float32 comparison above.
 2. **Training variability** — planned study of loss across independent seeds.
 3. **Checkpoint restart** — planned comparison of resumed and uninterrupted training.
-4. **[Lorenz-63](examples/figures.py)** — the banner shows two computed trajectories. A comparison of long-time statistics remains open.
+4. **[Lorenz-63](docs/mathematics/08.md)** — compare trajectory separation and finite-window averages. Statistical equivalence remains open.
 
 [Figure methods](docs/criteria.md#figure-methods) · [HPC Portability](https://github.com/himanshuvnm/hpc-portability) · [HPC for Scientific AI](https://github.com/himanshuvnm/hpc-for-scientific-ai)

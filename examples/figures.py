@@ -1,6 +1,7 @@
 """Regenerate both README figures from the project root."""
 from pathlib import Path
 from reduction import totals
+from lorenz import advance
 from hpc_reproducibility import compare
 
 
@@ -16,21 +17,6 @@ def text(x,y,s,size,color,weight=400,font="Inter,Arial,sans-serif",space=0):
 
 def finish(name):
     Path("figures", name+".svg").write_text("\n".join(out+["</svg>\n"]))
-
-
-def rhs(p):
-    x,y,z=p
-    return (10*(y-x), x*(28-z)-y, x*y-8*z/3)
-
-
-def advance(p):
-    def shift(v,dt):
-        return tuple(x+dt*u for x,u in zip(p,v))
-    a=rhs(p)
-    b=rhs(shift(a,.005))
-    c=rhs(shift(b,.005))
-    d=rhs(shift(c,.01))
-    return shift([(w+2*x+2*y+z)/6 for w,x,y,z in zip(a,b,c,d)],.01)
 
 
 gold="#ffbc61"
