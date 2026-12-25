@@ -1,0 +1,75 @@
+![HPC Reproducibility. Two nearby Lorenz-63 trajectories in the x–z plane.](figures/lorenz.svg)
+
+**[Himanshu Singh](https://himanshuvnm.github.io/)** · Python 3.10+ · NumPy · Development preview
+
+[Software toolkit](#software-toolkit)  ·  [20 factors](#scientific-foundations)  ·  [Mathematical criteria](#mathematical-foundations)  ·  [Experiments](#experiments)
+
+A training run can use the same seed and still produce different weights. A simulation can follow a different trajectory and still support the same conclusion. **What must agree for your result to count as reproduced?**
+
+## Software toolkit
+
+[Validate two arrays](docs/validator.md) · [Python source](src/hpc_reproducibility/__init__.py) · [Tests](tests/test_validate.py) · [Toolkit roadmap](docs/toolkit.md)
+
+![Two float32 sums differ by 9.54e-7. They pass the absolute tolerance of 1e-6 but differ bitwise.](figures/reduction.svg)
+
+### Try the comparison
+
+Add one large term and sixteen small terms in two orders. Both runs consume the same numbers. Only the order of addition changes.
+
+From the repository root on macOS or Linux, use Python 3.10 or later.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+
+run=$(mktemp -d)
+python examples/reduction.py "$run"
+repro-validate "$run/reference.npy" "$run/candidate.npy" --atol 1e-6 --rtol 0
+```
+
+**Try a stricter decision.** Append `--require-bitwise` to the last command. The same arrays now produce exit code 1. The numerical check still passes. [Why order matters](docs/validator.md#why-order-matters)
+
+### Command directory
+
+| Task | Command | Status |
+|---|---|---|
+| Compare array values and bits | [`repro-validate`](docs/validator.md) | Working prototype |
+| Record a run | `repro-capture`, `repro-config`, `repro-seed` | Planned |
+| Check inputs and changes | `repro-data`, `repro-diff` | Planned |
+| Assess repeated runs and restarts | `repro-stats`, `repro-checkpoint` | Planned |
+| Summarize the evidence | `repro-report` | Planned |
+
+## Scientific foundations
+
+A run record should explain what was held fixed, what changed and what remains unknown. The [20-factor checklist](docs/factors.md) gives a concrete record and a verification step for each factor.
+
+| Area | What to record |
+|---|---|
+| [01–04 · Computational provenance](docs/factors.md#computational-provenance) | Code revision, dependencies, hardware, system and compiler |
+| [05–08 · Data and model](docs/factors.md#data-and-model) | Dataset, transforms, splits and ordering, initialization |
+| [09–12 · Training and arithmetic](docs/factors.md#training-and-arithmetic) | Random states, batching, optimization, precision |
+| [13–16 · Distributed execution](docs/factors.md#distributed-execution) | Kernel determinism, reductions, placement, scheduler settings |
+| [17–20 · Scientific verification](docs/factors.md#scientific-verification) | Restarts, metrics, uncertainty, experiment records |
+
+## Mathematical foundations
+
+Choose the criterion before comparing runs. A single pair of outputs can answer the first two questions. The last two require an experimental design and a scientific decision rule.
+
+| Criterion | Question |
+|---|---|
+| Bitwise | Do the arrays have the same shape, dtype and element bytes in logical order? |
+| Numerical | Does every value meet its prescribed absolute and relative tolerance? |
+| Statistical | Does the uncertainty interval for a chosen effect lie within a justified equivalence margin? |
+| Scientific | Does the evidence support the same predefined scientific conclusion? |
+
+[Definitions, assumptions and worked example](docs/criteria.md)
+
+## Experiments
+
+1. **[Summation order](examples/reduction.py)** — run the float32 comparison above.
+2. **Training variability** — planned study of loss across independent seeds.
+3. **Checkpoint restart** — planned comparison of resumed and uninterrupted training.
+4. **[Lorenz-63](examples/figures.py)** — the banner shows two computed trajectories. A comparison of long-time statistics remains open.
+
+[Figure methods](docs/criteria.md#figure-methods) · [HPC Portability](https://github.com/himanshuvnm/hpc-portability) · [HPC for Scientific AI](https://github.com/himanshuvnm/hpc-for-scientific-ai)

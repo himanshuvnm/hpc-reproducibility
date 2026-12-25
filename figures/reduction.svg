@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 253" width="1200" height="253">
+<title>Summation order changed the bits. Absolute error is below 1e-6.</title>
+<rect width="1200" height="253" rx="18" fill="#14242c"/>
+<text x="37" y="46" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="600" fill="#ffbc61" letter-spacing="2">EXPERIMENT   01     /     FLOAT32</text>
+<text x="37" y="104" font-family="Inter,Arial,sans-serif" font-size="33" font-weight="600" fill="#fff" letter-spacing="-0.6">Same values, different order</text>
+<text x="38" y="158" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="400" fill="#bfd2d9" letter-spacing="0">Small terms first</text>
+<text x="38" y="202" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="400" fill="#bfd2d9" letter-spacing="0">Large term first</text>
+<text x="278" y="158" font-family="monospace" font-size="24" font-weight="400" fill="#ffffff" letter-spacing="0">1.0000009537</text>
+<text x="278" y="202" font-family="monospace" font-size="24" font-weight="400" fill="#ffffff" letter-spacing="0">1.0000000000</text>
+<path d="M551 34v185" stroke="#485960"/>
+<text x="599" y="54" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="400" fill="#cddae0" letter-spacing="0">Absolute error</text>
+<text x="599" y="110" font-family="Inter,Arial,sans-serif" font-size="39" font-weight="600" fill="#fff" letter-spacing="0">9.54 × 10⁻⁷</text>
+<text x="599" y="163" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="400" fill="#cddae0" letter-spacing="0">Bitwise</text>
+<text x="599" y="204" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="600" fill="#ffbc61" letter-spacing="0">Different</text>
+<text x="891" y="54" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="400" fill="#cddae0" letter-spacing="0">Tolerance</text>
+<text x="891" y="110" font-family="Inter,Arial,sans-serif" font-size="39" font-weight="600" fill="#fff" letter-spacing="0">1 × 10⁻⁶</text>
+<text x="891" y="163" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="400" fill="#cddae0" letter-spacing="0">Numerical</text>
+<text x="891" y="204" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="600" fill="#62dfce" letter-spacing="0">Pass</text>
+</svg>
