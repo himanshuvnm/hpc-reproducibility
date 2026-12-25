@@ -67,7 +67,7 @@ Choose the criterion before comparing runs. A single pair of outputs can answer 
 
 [![Illustrative paired loss differences with identical means. Only the narrower interval fits within the equivalence margin.](figures/paired-equivalence.svg)](docs/mathematics/07.md)
 
-Both illustrative samples have a mean difference of 0.001. Only one supports equivalence within ±0.01. [Inspect the example and its assumptions](docs/mathematics/07.md).
+*Paired comparisons.* Each example uses five illustrative pairs with a mean loss difference of 0.001. Only the narrower 90% confidence interval lies entirely within ±0.01. [Inspect the example and its assumptions](docs/mathematics/07.md).
 
 ## Experiments
 
