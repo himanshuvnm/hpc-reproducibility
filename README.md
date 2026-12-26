@@ -90,7 +90,10 @@ Both runs evolve under identical Lorenz–63 equations, parameters
 and numerical integration schemes. Only the initial x-coordinate
 differs by one millionth.
 
-[![Lorenz–63 trajectory separation](figures/lorenz-preview.png)](figures/lorenz-63.mp4)
+
+https://github.com/user-attachments/assets/7247ad49-0d2f-4cb0-9c9c-681f11c62596
+
+
 
 **[View animation](figures/lorenz-63.mp4)** ·
 [Experimental methodology](examples/lorenz-63.md) ·
