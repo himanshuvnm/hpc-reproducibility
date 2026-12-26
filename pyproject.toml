@@ -4,14 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hpc-reproducibility"
-version = "0.1.0.dev0"
-description = "Check bitwise and numerical agreement between two scientific arrays"
+version = "0.1.0.dev1"
+description = "Record scientific runs and compare arrays, restart traces and paired outcomes"
 authors = [{name = "Himanshu Singh"}]
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.24"]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
 
 [project.scripts]
+repro-capture = "hpc_reproducibility.commands:capture"
+repro-config = "hpc_reproducibility.commands:config"
+repro-data = "hpc_reproducibility.commands:data"
+repro-diff = "hpc_reproducibility.commands:diff"
+repro-seed = "hpc_reproducibility.commands:seed"
+repro-stats = "hpc_reproducibility.commands:stats"
+repro-checkpoint = "hpc_reproducibility.commands:checkpoint"
+repro-report = "hpc_reproducibility.commands:report"
 repro-validate = "hpc_reproducibility.cli:main"
 
 [tool.setuptools.packages.find]

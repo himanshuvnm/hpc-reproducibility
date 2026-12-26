@@ -1,6 +1,6 @@
 ![HPC Reproducibility. Two nearby Lorenz-63 trajectories in the x–z plane.](figures/lorenz.svg)
 
-**[Himanshu Singh](https://himanshuvnm.github.io/)** · Python 3.10+ · NumPy · Development preview
+**[Himanshu Singh](https://himanshuvnm.github.io/)** · Python 3.10+ · NumPy and SciPy · Development preview
 
 [Software toolkit](#software-toolkit)  ·  [20 factors](#scientific-foundations)  ·  [Mathematical criteria](#mathematical-foundations)  ·  [Experiments](#experiments)
 
@@ -8,7 +8,7 @@ A training run can use the same seed and still produce different weights. A simu
 
 ## Software toolkit
 
-[Validate two arrays](docs/validator.md) · [Python source](src/hpc_reproducibility/__init__.py) · [Tests](tests/test_validate.py) · [Toolkit roadmap](docs/toolkit.md)
+[Validate two arrays](docs/validator.md) · [Python source](src/hpc_reproducibility/__init__.py) · [Tests](tests/) · [Command guide](docs/toolkit.md)
 
 ![Two float32 sums differ by 9.54e-7. They pass the absolute tolerance of 1e-6 but differ bitwise.](figures/reduction.svg)
 
@@ -32,13 +32,23 @@ repro-validate "$run/reference.npy" "$run/candidate.npy" --atol 1e-6 --rtol 0
 
 ### Command directory
 
-| Task | Command | Status |
+Run all nine commands locally after installation. The [demonstration](examples/toolkit.py) combines computed sums with illustrative paired losses and a synthetic restart failure at step 10. It prints the path to an offline HTML report.
+
+```bash
+python examples/toolkit.py
+```
+
+| Command | Purpose | Source |
 |---|---|---|
-| Compare array values and bits | [`repro-validate`](docs/validator.md) | Working prototype |
-| Record a run | `repro-capture`, `repro-config`, `repro-seed` | Planned |
-| Check inputs and changes | `repro-data`, `repro-diff` | Planned |
-| Assess repeated runs and restarts | `repro-stats`, `repro-checkpoint` | Planned |
-| Summarize the evidence | `repro-report` | Planned |
+| [`repro-capture`](docs/toolkit.md#repro-capture) | Record a local environment and attach run inputs. | [`records.py`](src/hpc_reproducibility/records.py) |
+| [`repro-config`](docs/toolkit.md#repro-config) | Merge explicit JSON defaults and overrides. | [`records.py`](src/hpc_reproducibility/records.py) |
+| [`repro-seed`](docs/toolkit.md#repro-seed) | Save and restore a NumPy PCG64 stream. | [`records.py`](src/hpc_reproducibility/records.py) |
+| [`repro-data`](docs/toolkit.md#repro-data) | Inventory files and verify dataset contents. | [`records.py`](src/hpc_reproducibility/records.py) |
+| [`repro-diff`](docs/toolkit.md#repro-diff) | Identify changed, matching and unknown run fields. | [`records.py`](src/hpc_reproducibility/records.py) |
+| [`repro-validate`](docs/toolkit.md#repro-validate) | Compare array bytes and numerical values. | [`__init__.py`](src/hpc_reproducibility/__init__.py) |
+| [`repro-stats`](docs/toolkit.md#repro-stats) | Assess mean equivalence using paired outcomes. | [`analysis.py`](src/hpc_reproducibility/analysis.py) |
+| [`repro-checkpoint`](docs/toolkit.md#repro-checkpoint) | Find the first discrepancy between scalar restart traces. | [`analysis.py`](src/hpc_reproducibility/analysis.py) |
+| [`repro-report`](docs/toolkit.md#repro-report) | Render selected results as an offline HTML report. | [`report.py`](src/hpc_reproducibility/report.py) |
 
 ## Scientific foundations
 
