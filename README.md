@@ -2,7 +2,7 @@
 
 **[Himanshu Singh](https://himanshuvnm.github.io/)** · Python 3.10+ · NumPy and SciPy · Development preview
 
-[Software toolkit](#software-toolkit)  ·  [20 factors](#scientific-foundations)  ·  [Mathematical criteria](#mathematical-foundations)  ·  [Experiments](#experiments)
+[Software toolkit](#software-toolkit)  ·  [20 factors](#scientific-foundations)  ·  [Mathematical criteria](#mathematical-foundations)  ·  [Experiments](#experiments)  ·  [Lorenz–63 animation](figures/lorenz-63.mp4)
 
 A training run can use the same seed and still produce different weights. A simulation can follow a different trajectory and still support the same conclusion. **What must agree for your result to count as reproduced?**
 
@@ -81,9 +81,44 @@ Choose the criterion before comparing runs. A single pair of outputs can answer 
 
 ## Experiments
 
-1. **[Summation order](examples/reduction.py)** — run the float32 comparison above.
-2. **Training variability** — planned study of loss across independent seeds.
-3. **Checkpoint restart** — planned comparison of resumed and uninterrupted training.
-4. **[Lorenz-63](docs/mathematics/08.md)** — compare trajectory separation and finite-window averages. Statistical equivalence remains open.
+### Lorenz–63 — Sensitivity to initial conditions
+
+How long can two nearly identical initial states produce
+indistinguishable trajectories?
+
+Both runs evolve under identical Lorenz–63 equations, parameters
+and numerical integration schemes. Only the initial x-coordinate
+differs by one millionth.
+
+[![Lorenz–63 trajectory separation](figures/lorenz-preview.png)](figures/lorenz-63.mp4)
+
+**[View animation](figures/lorenz-63.mp4)** ·
+[Experimental methodology](examples/lorenz-63.md) ·
+[Python implementation](examples/lorenz_video.py) ·
+[Mathematical foundations](docs/mathematics/08.md)
+
+*47 seconds · Full HD · Fourth-order Runge–Kutta integration*
+
+| Quantity | Run A | Run B |
+|---|---:|---:|
+| Initial state | (1, 1, 1) | (1.000001, 1, 1) |
+| Time step | 0.01 | 0.01 |
+| Integration steps | 6,500 | 6,500 |
+
+The Euclidean distance between the two states first exceeds one
+unit at model time 24.56 and reaches approximately 33.61 units
+at model time 30.
+
+The experiment illustrates the distinction between computational
+repeatability and sensitivity to initial conditions. Establishing
+equivalence of long-term statistics requires a separate analysis.
+
+### Further experiments
+
+| Experiment | Scientific question | Status |
+|---|---|---|
+| [Summation order](examples/reduction.py) | How does floating-point reduction order affect numerical agreement? | Available |
+| Training variability | How sensitive are learned models to random initialization? | Planned |
+| Checkpoint restart | Can resumed training reproduce an uninterrupted run? | Planned |
 
 [Figure methods](docs/criteria.md#figure-methods) · [HPC Portability](https://github.com/himanshuvnm/hpc-portability) · [HPC for Scientific AI](https://github.com/himanshuvnm/hpc-for-scientific-ai)
